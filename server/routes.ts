@@ -83,7 +83,14 @@ export async function registerRoutes(
         3. If "cutting", focus on a caloric deficit with high protein to preserve muscle.
         4. Output ONLY JSON in the following format:
         {
-          "Monday": { "breakfast": "...", "lunch": "...", "dinner": "...", "snacks": "..." },
+          "Monday": { 
+            "breakfast": { "name": "meal name", "calories": 0, "protein": 0, "carbs": 0, "fats": 0, "ingredients": [], "instructions": "" },
+            "lunch": { "name": "meal name", "calories": 0, "protein": 0, "carbs": 0, "fats": 0, "ingredients": [], "instructions": "" },
+            "dinner": { "name": "meal name", "calories": 0, "protein": 0, "carbs": 0, "fats": 0, "ingredients": [], "instructions": "" },
+            "snacks": [
+              { "name": "snack name", "calories": 0, "protein": 0, "carbs": 0, "fats": 0, "ingredients": [], "instructions": "" }
+            ]
+          },
           "Tuesday": ...
           ...
           "Sunday": ...
