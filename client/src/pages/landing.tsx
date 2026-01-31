@@ -1,9 +1,9 @@
 import { Link } from "wouter";
-import { ArrowRight, Dumbbell, Zap, Activity } from "lucide-react";
+import { Dumbbell, ArrowRight, Zap, Activity } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export default function LandingPage() {
-  return (
+  return (  
     <div className="min-h-screen bg-background flex flex-col font-sans selection:bg-primary/30">
       {/* Navigation */}
       <nav className="border-b border-white/5 backdrop-blur-sm sticky top-0 z-50">
@@ -16,9 +16,9 @@ export default function LandingPage() {
               IRON<span className="text-primary">FUEL</span>
             </span>
           </div>
-          <Button 
+          <Button
             className="bg-white/10 hover:bg-white/20 text-white border-0 backdrop-blur-md rounded-full px-6 font-semibold"
-            onClick={() => window.location.href = "/api/login"}
+            onClick={() => (window.location.href = "/api/login")}
           >
             Sign In
           </Button>
@@ -34,24 +34,28 @@ export default function LandingPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
             <h1 className="text-5xl md:text-7xl lg:text-8xl font-black font-display tracking-tighter text-white mb-6 leading-[1.1]">
               FORGE YOUR <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-orange-400 text-glow">ULTIMATE FORM</span>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-orange-400 text-glow">
+                ULTIMATE FORM
+              </span>
             </h1>
-            
+
             <p className="max-w-2xl mx-auto text-lg md:text-xl text-muted-foreground mb-10 leading-relaxed">
-              AI-powered nutrition and strength training plans tailored specifically to your biology and goals. Stop guessing, start transforming.
+              AI-powered nutrition and strength training plans tailored
+              specifically to your biology and goals. Stop guessing, start
+              transforming.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Button 
-                size="lg" 
+              <Button
+                size="lg"
                 className="h-14 px-8 text-lg rounded-full bg-primary hover:bg-primary/90 text-white font-bold shadow-xl shadow-primary/25 hover:shadow-2xl hover:shadow-primary/40 transition-all duration-300 hover:-translate-y-1 w-full sm:w-auto"
-                onClick={() => window.location.href = "/api/login"}
+                onClick={() => (window.location.href = "/api/login")}
               >
                 Start Your Journey
                 <ArrowRight className="ml-2 w-5 h-5" />
               </Button>
-              <Button 
-                variant="outline" 
+              <Button
+                variant="outline"
                 size="lg"
                 className="h-14 px-8 text-lg rounded-full border-white/10 bg-white/5 hover:bg-white/10 text-white backdrop-blur-sm font-semibold w-full sm:w-auto"
               >
@@ -65,25 +69,32 @@ export default function LandingPage() {
                 {
                   icon: Zap,
                   title: "Smart Nutrition",
-                  desc: "Weekly meal plans generated based on your caloric needs and dietary preferences."
+                  desc: "Weekly meal plans generated based on your caloric needs and dietary preferences.",
                 },
                 {
                   icon: Activity,
                   title: "Adaptive Training",
-                  desc: "Strength programs that evolve as you get stronger and progress towards your goals."
+                  desc: "Strength programs that evolve as you get stronger and progress towards your goals.",
                 },
                 {
                   icon: Dumbbell,
                   title: "Progress Tracking",
-                  desc: "Visual analytics to track your weight, body composition, and strength gains over time."
-                }
+                  desc: "Visual analytics to track your weight, body composition, and strength gains over time.",
+                },
               ].map((feature, i) => (
-                <div key={i} className="bg-card/50 border border-white/5 p-8 rounded-3xl hover:bg-card/80 transition-colors group">
+                <div
+                  key={i}
+                  className="bg-card/50 border border-white/5 p-8 rounded-3xl hover:bg-card/80 transition-colors group"
+                >
                   <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
                     <feature.icon className="w-6 h-6 text-primary" />
                   </div>
-                  <h3 className="text-xl font-bold text-white mb-3 font-display">{feature.title}</h3>
-                  <p className="text-muted-foreground leading-relaxed">{feature.desc}</p>
+                  <h3 className="text-xl font-bold text-white mb-3 font-display">
+                    {feature.title}
+                  </h3>
+                  <p className="text-muted-foreground leading-relaxed">
+                    {feature.desc}
+                  </p>
                 </div>
               ))}
             </div>
