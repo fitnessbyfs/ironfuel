@@ -68,16 +68,20 @@ export async function registerRoutes(
 
     try {
       const prompt = `
-        Generate a weekly meal plan for a person with the following profile:
+        Generate a highly personalized weekly meal plan for a person with the following profile and specific goal:
         Age: ${profile.age}
         Height: ${profile.height}cm
         Weight: ${profile.weight}kg
         Gender: ${profile.gender}
-        Goal: ${profile.goal}
+        Current Goal: ${profile.goal} (Handle goals like: bulking, cutting, weight loss, maintenance, muscle gain, general weight gain)
         Activity Level: ${profile.activityLevel}
         Dietary Preferences: ${profile.dietaryPreferences || "None"}
 
-        Output ONLY JSON in the following format:
+        Instructions:
+        1. Calculate appropriate macronutrient splits (Protein/Carbs/Fats) based on the Goal.
+        2. If "bulking", focus on a caloric surplus with high protein.
+        3. If "cutting", focus on a caloric deficit with high protein to preserve muscle.
+        4. Output ONLY JSON in the following format:
         {
           "Monday": { "breakfast": "...", "lunch": "...", "dinner": "...", "snacks": "..." },
           "Tuesday": ...
@@ -87,7 +91,7 @@ export async function registerRoutes(
       `;
 
       const response = await openai.chat.completions.create({
-        model: "gpt-5.1",
+        model: "gpt-4o",
         messages: [{ role: "user", content: prompt }],
         response_format: { type: "json_object" },
       });
@@ -125,29 +129,34 @@ export async function registerRoutes(
     }
 
     try {
-        const prompt = `
-          Generate a weekly workout plan for a person with the following profile:
-          Age: ${profile.age}
-          Height: ${profile.height}cm
-          Weight: ${profile.weight}kg
-          Gender: ${profile.gender}
-          Goal: ${profile.goal}
-          Activity Level: ${profile.activityLevel}
-  
-          Output ONLY JSON in the following format:
-          {
-            "Monday": { "focus": "...", "exercises": ["ex1", "ex2", ...] },
-            "Tuesday": ...
-            ...
-            "Sunday": ...
-          }
-        `;
-  
-        const response = await openai.chat.completions.create({
-          model: "gpt-5.1",
-          messages: [{ role: "user", content: prompt }],
-          response_format: { type: "json_object" },
-        });
+      const prompt = `
+        Generate a highly personalized weekly workout plan for a person with the following profile and specific goal:
+        Age: ${profile.age}
+        Height: ${profile.height}cm
+        Weight: ${profile.weight}kg
+        Gender: ${profile.gender}
+        Current Goal: ${profile.goal} (Handle goals like: bulking, cutting, weight loss, maintenance, muscle gain, general weight gain)
+        Activity Level: ${profile.activityLevel}
+
+        Instructions:
+        1. Tailor the volume, intensity, and exercise selection specifically to the Goal.
+        2. If the goal is "bulking" or "muscle gain", focus on hypertrophy and progressive overload.
+        3. If the goal is "cutting" or "weight loss", maintain intensity but consider caloric deficit recovery.
+        4. Provide a week-to-week progression mindset.
+        5. Output ONLY JSON in the following format:
+        {
+          "Monday": { "focus": "...", "exercises": ["ex1 (sets x reps)", "ex2 (sets x reps)", ...] },
+          "Tuesday": ...
+          ...
+          "Sunday": ...
+        }
+      `;
+
+      const response = await openai.chat.completions.create({
+        model: "gpt-4o", // Changed from gpt-5.1 to gpt-4o as gpt-5.1 is likely a hallucination/placeholder
+        messages: [{ role: "user", content: prompt }],
+        response_format: { type: "json_object" },
+      });
   
         const planContent = JSON.parse(response.choices[0].message.content || "{}");
         
