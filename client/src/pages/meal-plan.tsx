@@ -104,9 +104,15 @@ export default function MealPlanPage() {
                 
                 {/* Snacks */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {(dayPlan.snacks || []).map((snack: any, i: number) => (
-                     <MealCard key={i} title={`Snack ${i+1}`} icon={Utensils} data={snack} small />
-                  ))}
+                  {Array.isArray(dayPlan.snacks) ? dayPlan.snacks.map((snack: any, i: number) => (
+                     <MealCard 
+                       key={i}   
+                       title={`Snack ${i+1}`} 
+                       icon={Utensils} 
+                       data={snack} 
+                       small 
+                      />
+                  )) : null}
                 </div>
               </TabsContent>
             );
